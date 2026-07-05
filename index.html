@@ -37,22 +37,28 @@
             <div class="modalHeader">
                 <button class="closeButton"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.46,12L19,17.54V19H17.54L12,13.46L6.46,19H5V17.54L10.54,12L5,6.46V5H6.46L12,10.54L17.54,5H19V6.46L13.46,12Z" /></svg></button>
             </div>
-            <div class="modalInput">
-                <p>name</p>
-                <input type="text" id="nameInput" required>
-                <p>author</p>
-                <input type="text" id="authorInput" required>
-                <p>pages</p>
-                <input type="number" id="pagesInput" required>
-            </div>
-            <div class="modalCheckbox">
-                <p>read already?</p>
-                <input type="checkbox" id="statusCheckbox">
-            </div>
-            <div class="modalButtons">
-                <button class="submitButton">submit</button>
-            </div>
-            
+            <form id="addBookForm" novalidate>
+                <div class="modalInput">
+                    <p>name</p>
+                    <input type="text" id="nameInput" required>
+                    <span class="error-msg" id="nameError" style="color: red; font-size: 12px;"></span>
+
+                    <p>author</p>
+                    <input type="text" id="authorInput" required>
+                    <span class="error-msg" id="authorError" style="color: red; font-size: 12px;"></span>
+
+                    <p>pages</p>
+                    <input type="number" id="pagesInput" required>
+                    <span class="error-msg" id="pagesError" style="color: red; font-size: 12px;"></span>
+                </div>
+                <div class="modalCheckbox">
+                    <p>read already?</p>
+                    <input type="checkbox" id="statusCheckbox">
+                </div>
+                <div class="modalButtons">
+                    <button type="submit" class="submitButton">submit</button>
+                </div>               
+            </form>           
         </div>        
     </dialog>
 

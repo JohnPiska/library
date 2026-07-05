@@ -9,21 +9,46 @@ const questionModal = document.querySelector('.questionModal');
 const yesButton = document.querySelector('.yesButton');
 const noButton = document.querySelector('.noButton');
 const deleteAllButton = document.querySelector('.deleteAllButton');
+const addBookForm = document.querySelector('#addBookForm');
+const nameInput = document.querySelector('#nameInput');
+const authorInput = document.querySelector('#authorInput');
+const pagesInput = document.querySelector('#pagesInput');
+const nameError = document.querySelector('#nameError');
+const authorError = document.querySelector('#authorError');
+const pagesError = document.querySelector('#pagesError');
+let name = document.getElementById('nameInput');
+let author = document.getElementById('authorInput');
+let pages = document.getElementById('pagesInput');
+let status = document.getElementById('statusCheckbox');
+let statusText = status.checked ? "read already" : "not read yet";
 
 let actionToPerform = null;
 
-function Book(name, author, pages, status) {
-    if(!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+// function Book(name, author, pages, status) {
+//     if(!new.target) {
+//         throw Error("You must use the 'new' operator to call the constructor");
+//     }
+
+//     this.id = crypto.randomUUID();
+//     this.name = name;
+//     this.author = author;
+//     this.pages = pages;
+//     this.status = status;
+
+//     Book.prototype.toggleStatus = function() {
+//         this.status = (this.status === "read already") ? "not read yet" : "read already";
+//     }
+// }
+
+class Book {
+    constructor(name, author, pages, status) {
+        this.id = crypto.randomUUID();
+        this.name = name;
+        this.author = author;
+        this.pages = pages;
+        this.status = status;
     }
-
-    this.id = crypto.randomUUID();
-    this.name = name;
-    this.author = author;
-    this.pages = pages;
-    this.status = status;
-
-    Book.prototype.toggleStatus = function() {
+    toggleStatus = function() {
         this.status = (this.status === "read already") ? "not read yet" : "read already";
     }
 }
@@ -98,6 +123,10 @@ addButton.addEventListener('click', () => {
 })
 
 closeButton.addEventListener('click', () => {
+    nameError.textContent = "";
+    authorError.textContent = "";
+    pagesError.textContent = "";
+
     addModal.close();
 })
 
@@ -108,28 +137,6 @@ deleteAllButton.addEventListener('click', () => {
     }
 
     questionModal.showModal();
-})
-
-submitButton.addEventListener('click', () => {
-    let name = document.getElementById('nameInput');
-    let author = document.getElementById('authorInput');
-    let pages = document.getElementById('pagesInput');
-    let status = document.getElementById('statusCheckbox');
-    let statusText = status.checked ? "read already" : "not read yet";
-    
-    if (name.value === "" || author.value === "" || pages.value === "") {
-        alert("Please fill in the fields");
-        return;
-    }
-
-    addBookToLibrary(name.value, author.value, pages.value, statusText);
-    showBooks();
-
-    addModal.close();
-    name.value = "";
-    author.value = "";
-    pages.value = "";
-    status.checked = false;
 })
 
 yesButton.addEventListener('click', () => {
@@ -144,6 +151,42 @@ yesButton.addEventListener('click', () => {
 noButton.addEventListener('click', () => {
     actionToPerform = null;
     questionModal.close();
+})
+
+addBookForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    nameError.textContent = "";
+    authorError.textContent = "";
+    pagesError.textContent = "";
+
+    let isFormValid = true;
+
+    if (nameInput.validity.valueMissing) {
+        nameError.textContent = "Пожалуйста, заполните это поле";
+        isFormValid = false;
+    } 
+    if (authorInput.validity.valueMissing) {
+        authorError.textContent = "Пожалуйста, заполните это поле.";
+        isFormValid = false;
+    }
+    if (pagesInput.validity.valueMissing) {
+        pagesError.textContent = "Пожалуйста, заполните это поле.";
+        isFormValid = false;
+    }
+
+    if (isFormValid) {
+        addBookToLibrary(name.value, author.value, pages.value, statusText);
+        showBooks();
+
+        addBookForm.reset();
+        addModal.close();
+
+        name.value = "";
+        author.value = "";
+        pages.value = "";
+        status.checked = false;
+    }
 })
 
 addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', '295 pages', 'read already');
